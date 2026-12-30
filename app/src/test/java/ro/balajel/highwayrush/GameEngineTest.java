@@ -53,7 +53,7 @@ public class GameEngineTest {
         s.cars.add(new Cell(2,LAST));
         assertEquals(s.initial,s.delay());
         s.update();
-        assertEquals(s.initial-20,s.delay());
+        assertTrue(s.delay()<s.initial);
         s.score=10000;
         assertTrue(s.delay()>0);
     }
@@ -85,5 +85,32 @@ public class GameEngineTest {
             assertTrue(s.coins.size()<=2);
         }
         assertEquals(2498,s.score);
+    }
+
+    @Test public void randomRounds() {
+        java.util.Random input=new java.util.Random(77);
+        for (int i=0;i<1000;i++) {
+            s.random.setSeed(i);
+            s.initial=430-100*(i%3);
+            s.reset();
+            assertEquals(s.initial,s.delay());
+            int spawned=1;
+            for (int n=0;n<500 && s.status==Status.RUNNING;n++) {
+                int choice=input.nextInt(3)-1;
+                if (choice!=0) s.move(choice);
+                int before=s.steps;
+                s.update();
+                if (before!=s.steps && s.steps%4==0) spawned++;
+                assertEquals(spawned,s.score+s.cars.size());
+                assertTrue(s.playerLane>=0 && s.playerLane<=2);
+                boolean hit=false;
+                for (Cell v:s.cars) {
+                    if (v.row==LAST && v.col==s.playerLane) hit=true;
+                    for (Cell coin:s.coins)
+                        assertFalse(v.row==coin.row && v.col==coin.col);
+                }
+                assertEquals(hit,s.status==Status.GAME_OVER);
+            }
+        }
     }
 }

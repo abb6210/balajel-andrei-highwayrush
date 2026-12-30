@@ -8,6 +8,7 @@ public class GameActivity extends Page {
     private final GameState state = new GameState();
     private final Handler timer = new Handler(Looper.getMainLooper());
     private BoardView board;
+    private boolean saved;
     private Button left,right,restart;
     private TextView hud;
     private final Runnable tick = () -> {
@@ -36,7 +37,7 @@ public class GameActivity extends Page {
         for(Button key:new Button[]{left,right})
             key.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
         box=root;
-        restart=button("Restart",()->{ state.reset(); render(); schedule(); });
+        restart=button("Restart",()->{ saved=false; state.reset(); render(); schedule(); });
         button("Meniu",this::finish);
         render();
     }
@@ -52,12 +53,14 @@ public class GameActivity extends Page {
         hud.setText((lost ? "Ai pierdut!  " : "")+"Scor "+state.score+"   •   Monede "+state.collected);
         left.setEnabled(!lost); right.setEnabled(!lost);
         restart.setVisibility(lost ? View.VISIBLE : View.GONE);
-        if (lost) {
+        if (lost && !saved) {
+            saved=true;
             timer.removeCallbacks(tick);
             android.content.SharedPreferences prefs=getSharedPreferences("rush",0);
             int best=Math.max(state.score,prefs.getInt("best",0));
             prefs.edit().putInt("best",best).apply();
             History.save(getApplicationContext(),state.score,state.collected);
+            Online.sync(this,ignored->{});
         }
     }
 

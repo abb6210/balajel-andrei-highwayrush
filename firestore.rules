@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /scores/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function valid() {
+        return request.resource.data.keys().hasOnly(['score'])
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0;
+      }
+      allow get: if owner();
+      allow list: if request.auth != null && request.query.limit <= 10;
+      allow create: if owner() && valid();
+      allow update: if owner() && valid() && request.resource.data.score > resource.data.score;
+    }
+  }
+}

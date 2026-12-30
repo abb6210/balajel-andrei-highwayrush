@@ -20,4 +20,20 @@ dependencies {
     implementation 'androidx.room:room-runtime:2.6.1'
     annotationProcessor 'androidx.room:room-compiler:2.6.1'
     testImplementation 'junit:junit:4.13.2'
+    implementation 'com.google.firebase:firebase-auth:23.1.0'
+    implementation 'com.google.firebase:firebase-firestore:25.1.1'
+}
+
+// FirebaseInitProvider citește aceste resurse la pornire.
+def config = file("google-services.json")
+if (config.exists()) {
+    def json = new groovy.json.JsonSlurper().parse(config)
+    def client = json.client.find { it.client_info.android_client_info.package_name == android.defaultConfig.applicationId }
+    if (!client) throw new GradleException("Verifică pachetul din google-services.json")
+    android.defaultConfig {
+        resValue "string", "google_app_id", client.client_info.mobilesdk_app_id
+        resValue "string", "google_api_key", client.api_key[0].current_key
+        resValue "string", "project_id", json.project_info.project_id
+        resValue "string", "gcm_defaultSenderId", json.project_info.project_number
+    }
 }

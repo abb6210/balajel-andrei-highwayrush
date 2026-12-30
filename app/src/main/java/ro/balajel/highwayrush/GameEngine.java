@@ -51,5 +51,5 @@ final class GameEngine {
         }
     }
 
-    int delay() { return Math.max(100,s.initial-20*(s.score/10)); }
+    int delay() { return (int)Math.max(85, Math.round(s.initial * Math.pow(0.94,s.score/10))); }
 }
