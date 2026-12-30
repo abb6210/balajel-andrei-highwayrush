@@ -1,0 +1,9 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositories {
+        google { content { includeGroupByRegex "androidx.*"; includeGroupByRegex "com.google.*"; includeGroupByRegex "com.android.*" } }
+        mavenCentral()
+    }
+}
+rootProject.name = 'HighwayRush'
+include ':app'

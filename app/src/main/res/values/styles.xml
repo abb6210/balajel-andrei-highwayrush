@@ -1,0 +1,10 @@
+<resources>
+    <style name="Rush" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B1220</item>
+        <item name="android:statusBarColor">#0B1220</item>
+        <item name="android:navigationBarColor">#0B1220</item>
+        <item name="android:colorAccent">#BEFB54</item>
+        <item name="android:colorButtonNormal">#24344B</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
