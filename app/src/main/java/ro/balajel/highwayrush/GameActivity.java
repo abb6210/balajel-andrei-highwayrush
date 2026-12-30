@@ -57,6 +57,7 @@ public class GameActivity extends Page {
             android.content.SharedPreferences prefs=getSharedPreferences("rush",0);
             int best=Math.max(state.score,prefs.getInt("best",0));
             prefs.edit().putInt("best",best).apply();
+            History.save(getApplicationContext(),state.score,state.collected);
         }
     }
 

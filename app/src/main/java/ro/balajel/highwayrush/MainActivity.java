@@ -19,6 +19,7 @@ public class MainActivity extends Page {
         start.setBackgroundTintList(android.content.res.ColorStateList.valueOf(LIME));
         start.setTextColor(0xff0b1220);
         button("Instrucțiuni", () -> open(InstructionsActivity.class));
+        button("Istoric",()->open(HistoryActivity.class));
         android.content.SharedPreferences prefs=getSharedPreferences("rush",0);
         String[] speeds={"Relaxat","Normal","Rapid"};
         Button speed=button("Viteză • "+speeds[prefs.getInt("speed",1)],()->{});
