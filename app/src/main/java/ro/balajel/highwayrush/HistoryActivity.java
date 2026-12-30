@@ -1,19 +1,14 @@
 package ro.balajel.highwayrush;
 
 import android.os.Bundle;
-import androidx.recyclerview.widget.*;
+import androidx.fragment.app.FragmentActivity;
 
-public class HistoryActivity extends Page {
+public class HistoryActivity extends FragmentActivity {
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
-        page(false);
-        button("Înapoi",this::finish);
-        RecyclerView list=new RecyclerView(this);
-        list.setLayoutManager(new LinearLayoutManager(this));
-        box.addView(list);
-        History.queue.execute(()->{
-            var data=History.store(this).recent();
-            runOnUiThread(()->list.setAdapter(new RoundAdapter(data)));
-        });
+        setContentView(R.layout.history);
+        findViewById(R.id.back).setOnClickListener(v->finish());
+        if (b==null) getSupportFragmentManager().beginTransaction()
+                .replace(R.id.content,new HistoryFragment()).commit();
     }
 }
