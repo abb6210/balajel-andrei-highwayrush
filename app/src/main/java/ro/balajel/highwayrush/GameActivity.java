@@ -24,6 +24,7 @@ public class GameActivity extends Page {
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
         page(false);
+        state.initial=430-100*getSharedPreferences("rush",0).getInt("speed",1);
         hud=label("",17,LIME);
         board=new BoardView(this,state);
         box.addView(board,new LinearLayout.LayoutParams(-1,0,1));
@@ -51,7 +52,12 @@ public class GameActivity extends Page {
         hud.setText((lost ? "Ai pierdut!  " : "")+"Scor "+state.score+"   •   Monede "+state.collected);
         left.setEnabled(!lost); right.setEnabled(!lost);
         restart.setVisibility(lost ? View.VISIBLE : View.GONE);
-        if (lost) timer.removeCallbacks(tick);
+        if (lost) {
+            timer.removeCallbacks(tick);
+            android.content.SharedPreferences prefs=getSharedPreferences("rush",0);
+            int best=Math.max(state.score,prefs.getInt("best",0));
+            prefs.edit().putInt("best",best).apply();
+        }
     }
 
     @Override protected void onResume() { super.onResume(); schedule(); }
