@@ -35,6 +35,7 @@ public class GameActivity extends Page {
         for(Button key:new Button[]{left,right})
             key.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
         box=root;
+        restart=button("Restart",()->{ state.reset(); render(); schedule(); });
         button("Meniu",this::finish);
         render();
     }
@@ -46,6 +47,11 @@ public class GameActivity extends Page {
 
     private void render() {
         board.invalidate();
+        boolean lost=state.status==GameState.Status.GAME_OVER;
+        hud.setText((lost ? "Ai pierdut!  " : "")+"Scor "+state.score+"   •   Monede "+state.collected);
+        left.setEnabled(!lost); right.setEnabled(!lost);
+        restart.setVisibility(lost ? View.VISIBLE : View.GONE);
+        if (lost) timer.removeCallbacks(tick);
     }
 
     @Override protected void onResume() { super.onResume(); schedule(); }
